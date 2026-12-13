@@ -32,9 +32,9 @@ Fashion-MNIST contains 60,000 training and 10,000 test images. The project split
 
 There are **206,922 trainable parameters**. The class prediction is the argmax of the logits. The original training configuration uses 5 epochs, batch size 64, AdamW with learning rate 0.001, and cross-entropy loss.
 
-## Saved checkpoint results
+## Additional evaluation by Codex
 
-The local checkpoint was evaluated on 16 November 2026.
+My training script computes validation metrics after five epochs. My prediction script classifies a single image. On 16 November 2026, Codex evaluated my saved checkpoint on the complete validation and test sets without retraining. The reports record that separate evaluation.
 
 | Split | Images | Accuracy | Cross-entropy per image |
 |---|---:|---:|---:|
@@ -59,11 +59,9 @@ python -c "import torch; print(torch.__version__); print('CUDA:', torch.cuda.is_
 
 python train.py
 python predict.py
-python evaluate.py
 ```
 
 - `train.py` saves the final weights and class names in `fashion_cnn.pt`. It prints training loss and computes validation metrics.
 - `predict.py` loads the checkpoint on CPU and classifies the first test image.
-- `evaluate.py` scores the full validation and test sets and writes `reports/metrics.json`. Use `--help` to override paths.
 
 The first run needs internet access to obtain Fashion-MNIST. Training creates or overwrites the local checkpoint. The split seed is fixed, while initialization and batch order vary. The project has no early stopping or best-epoch selection. Evaluation averages loss per image, while the training script averages batch losses. Evaluation covers Fashion-MNIST images. The scripts do not accept arbitrary photos. The original training curve is unavailable. [Verification](VERIFICATION.md)
